@@ -1,11 +1,10 @@
 import React from "react";
 import Link from "next/link";
-import { SteamLogo, SearchIcon } from "@/components/Icons";
+import styles from "./layout.module.css";
 
 export const metadata = {
-  title: "Katalog Game — STEAMPLAY Store",
-  description:
-    "Jelajahi seluruh daftar game PC digital terbaik dengan diskon harga spesial di STEAMPLAY Store.",
+  title: "Katalog Game — GameVault",
+  description: "Daftar lengkap game PC dengan spesifikasi minimum dan harga resmi.",
 };
 
 export default function GamesNestedLayout({
@@ -14,60 +13,32 @@ export default function GamesNestedLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="min-h-screen bg-[#0b0f15]">
-      {/* Nested Layout Sub-Header: Steam Store Sub-bar */}
-      <div className="bg-gradient-to-r from-[#111923] via-[#141f2c] to-[#111923] border-b border-[#213244] shadow-md">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-            {/* Title & Badge */}
-            <div className="flex items-center space-x-3">
-              <div className="p-2 rounded-lg bg-[#1a2533] text-[#66c0f4] border border-[#2b3c50]">
-                <SteamLogo className="w-5 h-5" />
-              </div>
-              <div>
-                <div className="flex items-center space-x-2">
-                  <span className="text-white font-bold text-sm sm:text-base tracking-wide">
-                    KATALOG RESMI STEAM
-                  </span>
-                  <span className="bg-[#4c6b22] text-[#a4d007] text-[10px] font-bold px-2 py-0.5 rounded">
-                    TERVERIFIKASI
-                  </span>
-                </div>
-                <p className="text-xs text-[#8f98a0]">
-                  Jelajahi, bandingkan spesifikasi PC, dan beli lisensi game asli
-                </p>
-              </div>
-            </div>
-
-            {/* Sub-navigation links within Nested Layout */}
-            <div className="flex items-center space-x-2 text-xs">
-              <Link
-                href="/games"
-                className="bg-[#1b2838] hover:bg-[#233346] text-[#66c0f4] hover:text-white px-3 py-1.5 rounded-md font-semibold border border-[#2f4258] transition-all"
-              >
-                Semua Game
-              </Link>
-              <Link
-                href="/support"
-                className="bg-[#141d27] hover:bg-[#1f2b38] text-[#8f98a0] hover:text-white px-3 py-1.5 rounded-md transition-all border border-[#233140]"
-              >
-                Kebijakan Refund
-              </Link>
-              <Link
-                href="/about"
-                className="bg-[#141d27] hover:bg-[#1f2b38] text-[#8f98a0] hover:text-white px-3 py-1.5 rounded-md transition-all border border-[#233140]"
-              >
-                Info Pengembang
-              </Link>
-            </div>
+    <div className={styles.wrap}>
+      {/* Nested Layout Sub-Header */}
+      <div className={styles.subHeader}>
+        <div>
+          <div>
+            <span className={styles.subLabel}>Direktori Resmi</span>
+            <span className={styles.subBadge}>Katalog</span>
           </div>
+          <h2 className={styles.subTitle}>Daftar Game Digital PC</h2>
         </div>
+
+        {/* Sub-navigation */}
+        <nav className={styles.subNav}>
+          <Link href="/games" className={`${styles.subNavLink} ${styles.subNavActive}`}>
+            Semua Game
+          </Link>
+          <Link href="/about" className={`${styles.subNavLink} ${styles.subNavDefault}`}>
+            Tentang Pengembang
+          </Link>
+          <Link href="/contact" className={`${styles.subNavLink} ${styles.subNavDefault}`}>
+            Bantuan
+          </Link>
+        </nav>
       </div>
 
-      {/* Nested Layout Main Body rendering the page */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {children}
-      </div>
+      <div>{children}</div>
     </div>
   );
 }

@@ -1,59 +1,64 @@
-@import "tailwindcss";
+/* globals.css — Base styles only, no Tailwind */
 
 :root {
-  --steam-bg: #0b0f15;
-  --steam-panel: #101822;
-  --steam-card: #16202d;
-  --steam-card-hover: #1e2c3e;
-  --steam-border: #26364a;
-  --steam-blue: #66c0f4;
-  --steam-blue-dark: #1b2838;
-  --steam-green: #a4d007;
-  --steam-green-bg: #4c6b22;
-  --steam-text-muted: #8f98a0;
-  --steam-text-light: #c7d5e0;
+  --bg: #09090b;
+  --surface: #111113;
+  --surface2: #18181b;
+  --border: #27272a;
+  --text: #fafafa;
+  --muted: #71717a;
+  --muted-light: #a1a1aa;
+  --accent: #ffffff;
+  --radius: 8px;
+  --max-w: 1152px;
 }
 
-*, ::before, ::after {
+*, *::before, *::after {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  height: 100%;
 }
 
 body {
-  background-color: #0b0f15;
-  color: #c7d5e0;
-  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  overflow-x: hidden;
   min-height: 100vh;
-  margin: 0;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
-/* Bulletproof Image Rules: Images can never expand uncontrollably */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
 img {
   max-width: 100%;
-  height: auto;
   display: block;
 }
 
-/* Fallback aspect ratios and positions */
-.aspect-video {
-  aspect-ratio: 16 / 9;
+h1, h2, h3, h4, h5, h6 {
+  line-height: 1.25;
 }
 
-/* Custom Steam-style sleek scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: #0b0f15;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #1e2c3e;
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #2a3f5a;
+input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
 }
