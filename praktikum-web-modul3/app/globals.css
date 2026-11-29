@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+:root {
+  --steam-bg: #0b0f15;
+  --steam-panel: #101822;
+  --steam-card: #16202d;
+  --steam-card-hover: #1e2c3e;
+  --steam-border: #26364a;
+  --steam-blue: #66c0f4;
+  --steam-blue-dark: #1b2838;
+  --steam-green: #a4d007;
+  --steam-green-bg: #4c6b22;
+  --steam-text-muted: #8f98a0;
+  --steam-text-light: #c7d5e0;
+}
+
+body {
+  background-color: #0b0f15;
+  color: #c7d5e0;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Custom Steam-style sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b0f15;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e2c3e;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2a3f5a;
+}

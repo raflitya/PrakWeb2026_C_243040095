@@ -9,7 +9,7 @@ function FormTransaksi({ onTambah }) {
     e.preventDefault();
     if (!keterangan.trim() || !nominal) return;
 
-    // Mengubah nominal string menjadi angka sesuai petunjuk tugas
+   
     onTambah({
       id: Date.now(),
       keterangan,
@@ -17,7 +17,7 @@ function FormTransaksi({ onTambah }) {
       jenis
     });
 
-    // Reset form
+    
     setKeterangan('');
     setNominal('');
     setJenis('pemasukan');

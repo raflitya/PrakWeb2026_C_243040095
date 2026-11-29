@@ -7,7 +7,28 @@
 
 ---
 
-## 🌟 Fitur Utama Portofolio Raflitya
+## 🎮 Modul 3: STEAMPLAY Store (Next.js 16 App Router)
+
+Aplikasi web toko katalog & jual beli game digital modern bertema Steam Store (`praktikum-web-modul3`) yang memenuhi standar **Rubrik Penilaian Sangat Baik (85 - 100)**:
+
+* **Root Layout & Active Link**: Menggunakan `usePathname()` untuk menandai link aktif di navigasi secara dinamis.
+* **4 Halaman Statis**: Beranda (`/`), Tentang Pengembang (`/about`), Pusat Bantuan & Refund (`/support`), dan Berita Komunitas (`/news`).
+* **1 Nested Layout**: `app/games/layout.tsx` untuk sub-navigasi katalog game dan statistik toko.
+* **1 Dynamic Route**: `app/games/[id]/page.tsx` dengan sintaks asinkron `await params` dan `notFound()`.
+* **Halaman 404 Kustom**: `app/not-found.tsx` dan `app/games/[id]/not-found.tsx` bertema Steam Error 404.
+* **Server vs Client Components**: `'use client'` hanya diisolasi pada komponen interaktif (`Navbar`, pencarian & filter katalog, galeri & modal checkout pembelian).
+* **Desain Elegan**: Mengadopsi palet warna gelap resmi Steam (slate gelap, navy, aksen cyan `#66c0f4`, hijau diskon `#a4d007`), responsif, dan tidak norak.
+
+### Cara Menjalankan Modul 3:
+```bash
+cd praktikum-web-modul3
+npm run dev
+# Akses di: http://localhost:3000
+```
+
+---
+
+## 🌟 Fitur Utama Portofolio Raflitya (Modul 1 & 2)
 
 1. **Komponen Kartu Profil Mandiri** (`KartuProfil.jsx`) untuk menampilkan identitas mahasiswa (nama, NIM, kelas, prodi, dan tautan GitHub).
 2. **Keahlian yang Dikuasai (HTML, CSS, Java, PHP, MySQL)** dengan komponen `BadgeSkill.jsx` dinamis.
@@ -21,20 +42,3 @@
    - **Instansi**: Dinas Lingkungan Hidup
    - **Bidang**: Administrasi (Staff Administrasi Magang)
    - Mencakup tanggung jawab administrasi perkantoran, pengarsipan surat masuk & keluar, digitalisasi dokumen lingkungan, serta rekapitulasi data operasional.
-
----
-
-## 🚀 Cara Menjalankan di Localhost
-
-```bash
-# 1. Masuk ke direktori portfolio
-cd portfolio
-
-# 2. Jalankan server Node.js Express
-npm start
-# atau
-node server.js
-```
-
-Buka peramban (browser) dan akses:
-👉 **[http://localhost:3000](http://localhost:3000)**

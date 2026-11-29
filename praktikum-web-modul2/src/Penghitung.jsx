@@ -1,8 +1,8 @@
-// src/Penghitung.jsx (VERSI BENAR)
+
 import { useState } from 'react';
 import Kartu from './Kartu';
 function Penghitung() {
-// jumlah = nilai saat ini, setJumlah = fungsi untuk mengubahnya, 0 = nilai awal
+
 const [jumlah, setJumlah] = useState(0);
 const tambah = () => {
 setJumlah(jumlah + 1);

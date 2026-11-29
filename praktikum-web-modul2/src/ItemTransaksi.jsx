@@ -1,6 +1,6 @@
 function ItemTransaksi({ item, onHapus }) {
   const isPemasukan = item.jenis === 'pemasukan';
-  const warnaNominal = isPemasukan ? '#198754' : '#dc3545'; // Hijau jika Pemasukan, Merah jika Pengeluaran
+  const warnaNominal = isPemasukan ? '#198754' : '#dc3545'; 
 
   return (
     <li

@@ -5,13 +5,13 @@ import Kartu from "./Kartu";
 import Penghitung from "./Penghitung";
 import FormTugas from "./FormTugas";
 import ItemTugas from "./ItemTugas";
-import CatatanKeuangan from "./CatatanKeuangan"; // Impor Tugas 3
+import CatatanKeuangan from "./CatatanKeuangan"; 
 
 function App() {
-  // State Navigasi Halaman ('tugas' atau 'keuangan')
+  
   const [halamanAktif, setHalamanAktif] = useState("tugas");
 
-  // State & Handler Tugas (Tugas 1 & 2)
+  
   const [daftarTugas, setDaftarTugas] = useState([
     { id: 1, judul: "Install Node.js dan Vite", selesai: true },
     { id: 2, judul: "Pelajari useState", selesai: false },

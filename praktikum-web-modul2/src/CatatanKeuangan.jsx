@@ -3,18 +3,18 @@ import FormTransaksi from './FormTransaksi';
 import ItemTransaksi from './ItemTransaksi';
 
 function CatatanKeuangan() {
-  // (f) Memuat data awal dari localStorage
+
   const [transaksi, setTransaksi] = useState(() => {
     const saved = localStorage.getItem('catatan_keuangan');
     return saved ? JSON.parse(saved) : [];
   });
 
-  // (f) Menyimpan data ke localStorage setiap kali state 'transaksi' berubah
+  
   useEffect(() => {
     localStorage.setItem('catatan_keuangan', JSON.stringify(transaksi));
   }, [transaksi]);
 
-  // (a & b) Tambah dan Hapus Transaksi
+  
   const tambahTransaksi = (dataBaru) => {
     setTransaksi([dataBaru, ...transaksi]);
   };
@@ -23,7 +23,7 @@ function CatatanKeuangan() {
     setTransaksi(transaksi.filter((item) => item.id !== id));
   };
 
-  // (c) Hitung total saldo otomatis
+  
   const totalSaldo = transaksi.reduce((acc, curr) => {
     return curr.jenis === 'pemasukan' ? acc + curr.nominal : acc - curr.nominal;
   }, 0);
