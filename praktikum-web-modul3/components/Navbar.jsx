@@ -16,7 +16,7 @@ export default function Navbar() {
     { label: "Bantuan", href: "/contact" },
   ];
 
-  const isActive = (href: string) => {
+  const isActive = (href) => {
     if (href === "/") return pathname === "/";
     return pathname.startsWith(href);
   };

@@ -45,11 +45,18 @@ export default function ContactPage() {
         </h2>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))", gap: "16px" }}>
           {faqs.map((faq, idx) => (
-            <div key={idx} style={{
-              backgroundColor: "var(--surface)", padding: "20px",
-              borderRadius: "var(--radius)", border: "1px solid var(--border)",
-              display: "flex", flexDirection: "column", gap: "8px"
-            }}>
+            <div
+              key={idx}
+              style={{
+                backgroundColor: "var(--surface)",
+                padding: "20px",
+                borderRadius: "var(--radius)",
+                border: "1px solid var(--border)",
+                display: "flex",
+                flexDirection: "column",
+                gap: "8px",
+              }}
+            >
               <h3 style={{ fontSize: "14px", fontWeight: 700, color: "var(--text)" }}>{faq.q}</h3>
               <p style={{ fontSize: "12px", color: "var(--muted-light)", lineHeight: 1.6 }}>{faq.a}</p>
             </div>
@@ -58,10 +65,17 @@ export default function ContactPage() {
       </div>
 
       {/* Contact */}
-      <div style={{
-        backgroundColor: "var(--surface)", padding: "24px", borderRadius: "var(--radius)", border: "1px solid var(--border)",
-        display: "flex", flexDirection: "column", gap: "12px"
-      }}>
+      <div
+        style={{
+          backgroundColor: "var(--surface)",
+          padding: "24px",
+          borderRadius: "var(--radius)",
+          border: "1px solid var(--border)",
+          display: "flex",
+          flexDirection: "column",
+          gap: "12px",
+        }}
+      >
         <h2 style={{ fontSize: "12px", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--text)" }}>
           Kontak Bantuan &amp; Dukungan
         </h2>
@@ -71,10 +85,12 @@ export default function ContactPage() {
         <div style={{ fontSize: "12px", color: "#d4d4d8", display: "flex", flexDirection: "column", gap: "4px" }}>
           <div>• Pengembang: <strong>Rafli Tya Rahman (Raflitya)</strong></div>
           <div>• NIM: <strong>243040095</strong> (Kelas C)</div>
-          <div>• Repositori:{" "}
+          <div>
+            • Repositori:{" "}
             <a
               href="https://github.com/raflitya/PrakWeb2026_C_243040095"
-              target="_blank" rel="noopener noreferrer"
+              target="_blank"
+              rel="noopener noreferrer"
               style={{ color: "var(--text)", textDecoration: "underline" }}
             >
               GitHub PrakWeb2026_C_243040095
@@ -84,11 +100,19 @@ export default function ContactPage() {
       </div>
 
       <div style={{ textAlign: "center" }}>
-        <Link href="/games" style={{
-          display: "inline-block", fontSize: "12px", fontWeight: 700,
-          backgroundColor: "var(--accent)", color: "#000",
-          padding: "10px 24px", borderRadius: "var(--radius)", textDecoration: "none"
-        }}>
+        <Link
+          href="/games"
+          style={{
+            display: "inline-block",
+            fontSize: "12px",
+            fontWeight: 700,
+            backgroundColor: "var(--accent)",
+            color: "#000",
+            padding: "10px 24px",
+            borderRadius: "var(--radius)",
+            textDecoration: "none",
+          }}
+        >
           Kembali ke Katalog Game →
         </Link>
       </div>

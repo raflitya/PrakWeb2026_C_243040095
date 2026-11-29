@@ -7,11 +7,7 @@ export const metadata = {
   description: "Daftar lengkap game PC dengan spesifikasi minimum dan harga resmi.",
 };
 
-export default function GamesNestedLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function GamesNestedLayout({ children }) {
   return (
     <div className={styles.wrap}>
       {/* Nested Layout Sub-Header */}

@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import styles from "./WishlistButton.module.css";
 
-export default function WishlistButton({ gameTitle }: { gameTitle: string }) {
+export default function WishlistButton({ gameTitle }) {
   const [inWishlist, setInWishlist] = useState(false);
   const [alertVisible, setAlertVisible] = useState(false);
 

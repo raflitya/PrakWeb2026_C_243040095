@@ -1,25 +1,6 @@
-// data/games.ts
+// data/games.js
 
-export interface Game {
-  id: string;
-  title: string;
-  genre: string;
-  developer: string;
-  releaseYear: number;
-  price: number;
-  description: string;
-  image: string;
-  rating: number;
-  minSpecs: {
-    os: string;
-    processor: string;
-    memory: string;
-    graphics: string;
-    storage: string;
-  };
-}
-
-export const games: Game[] = [
+export const games = [
   {
     id: "cyberpunk-2077",
     title: "Cyberpunk 2077",
@@ -136,15 +117,15 @@ export const games: Game[] = [
   },
 ];
 
-export function getAllGames(): Game[] {
+export function getAllGames() {
   return games;
 }
 
-export function getGameById(id: string): Game | undefined {
+export function getGameById(id) {
   return games.find((g) => g.id === id);
 }
 
-export function formatRupiah(amount: number): string {
+export function formatRupiah(amount) {
   return new Intl.NumberFormat("id-ID", {
     style: "currency",
     currency: "IDR",

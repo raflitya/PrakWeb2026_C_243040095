@@ -1,14 +1,10 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Game, formatRupiah } from "@/data/games";
+import { formatRupiah } from "@/data/games";
 import styles from "./GameCard.module.css";
 
-interface Props {
-  game: Game;
-}
-
-export default function GameCard({ game }: Props) {
+export default function GameCard({ game }) {
   return (
     <Link href={`/games/${game.id}`} className={styles.card}>
       <div className={styles.thumb}>

@@ -1,15 +1,10 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
-import { Game } from "@/data/games";
 import GameCard from "./GameCard";
 import styles from "./GameFilter.module.css";
 
-interface Props {
-  initialGames: Game[];
-}
-
-export default function GameFilter({ initialGames }: Props) {
+export default function GameFilter({ initialGames }) {
   const [search, setSearch] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("Semua");
 

@@ -6,7 +6,7 @@ export const metadata = {
   description: "Profil pengembang dan dokumentasi kepatuhan rubrik tugas praktikum web.",
 };
 
-const card: React.CSSProperties = {
+const card = {
   backgroundColor: "var(--surface)",
   border: "1px solid var(--border)",
   borderRadius: "var(--radius)",
@@ -16,7 +16,7 @@ const card: React.CSSProperties = {
   gap: "16px",
 };
 
-const sectionTitle: React.CSSProperties = {
+const sectionTitle = {
   fontSize: "12px",
   fontWeight: 700,
   textTransform: "uppercase",
@@ -25,7 +25,7 @@ const sectionTitle: React.CSSProperties = {
   marginBottom: "4px",
 };
 
-const infoBox: React.CSSProperties = {
+const infoBox = {
   backgroundColor: "#000",
   padding: "14px",
   borderRadius: "6px",
@@ -47,15 +47,15 @@ export default function AboutPage() {
   const rubrics = [
     {
       title: "1. App Router & Layout Rapi",
-      desc: "Root Layout (app/layout.tsx) dan 1 Nested Layout (app/games/layout.tsx) tertata rapi. Penamaan file page.tsx, layout.tsx, not-found.tsx tepat.",
+      desc: "Root Layout (app/layout.jsx) dan 1 Nested Layout (app/games/layout.jsx) tertata rapi. Penamaan file page.jsx, layout.jsx, not-found.jsx tepat.",
     },
     {
       title: "2. Navigasi & Dynamic Route",
-      desc: 'Semua link pakai <Link>. Active Link dengan usePathname(). Dynamic route [id]/page.tsx menggunakan await params dan notFound().',
+      desc: "Semua link pakai <Link>. Active Link dengan usePathname(). Dynamic route [id]/page.jsx menggunakan await params dan notFound().",
     },
     {
       title: "3. Server vs Client Component",
-      desc: "'use client' hanya di komponen interaktif: Navbar.tsx, GameFilter.tsx, WishlistButton.tsx. Bebas error konsol.",
+      desc: "'use client' hanya di komponen interaktif: Navbar.jsx, GameFilter.jsx, WishlistButton.jsx. Bebas error konsol.",
     },
     {
       title: "4. Minimal 3 Halaman Statis",
@@ -82,10 +82,14 @@ export default function AboutPage() {
           {identities.map((item) => (
             <div key={item.label} style={infoBox}>
               <span style={{ color: "var(--muted)" }}>{item.label}:</span>
-              <span style={{
-                fontWeight: 700, color: "var(--text)", fontSize: "13px",
-                fontFamily: item.mono ? "ui-monospace, monospace" : "inherit"
-              }}>
+              <span
+                style={{
+                  fontWeight: 700,
+                  color: "var(--text)",
+                  fontSize: "13px",
+                  fontFamily: item.mono ? "ui-monospace, monospace" : "inherit",
+                }}
+              >
                 {item.value}
               </span>
             </div>
@@ -119,11 +123,19 @@ export default function AboutPage() {
 
       {/* CTA */}
       <div style={{ textAlign: "center" }}>
-        <Link href="/games" style={{
-          display: "inline-block", fontSize: "12px", fontWeight: 700,
-          backgroundColor: "var(--accent)", color: "#000",
-          padding: "10px 24px", borderRadius: "var(--radius)", textDecoration: "none"
-        }}>
+        <Link
+          href="/games"
+          style={{
+            display: "inline-block",
+            fontSize: "12px",
+            fontWeight: 700,
+            backgroundColor: "var(--accent)",
+            color: "#000",
+            padding: "10px 24px",
+            borderRadius: "var(--radius)",
+            textDecoration: "none",
+          }}
+        >
           Lihat Katalog Game →
         </Link>
       </div>
