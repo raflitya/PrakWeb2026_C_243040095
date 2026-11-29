@@ -53,14 +53,17 @@ export default function Navbar() {
               href="/"
               className="flex items-center space-x-3 text-white font-bold tracking-wider hover:text-[#66c0f4] transition-colors"
             >
-              <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[#1b2838] to-[#2a475e] p-2 flex items-center justify-center text-[#66c0f4] shadow-md border border-[#3b536b]">
+              <div
+                className="w-10 h-10 rounded-lg bg-gradient-to-br from-[#1b2838] to-[#2a475e] p-2 flex items-center justify-center text-[#66c0f4] shadow-md border border-[#3b536b] flex-shrink-0"
+                style={{ width: "40px", height: "40px", minWidth: "40px", minHeight: "40px", display: "flex", alignItems: "center", justifyContent: "center" }}
+              >
                 <SteamLogo className="w-6 h-6" />
               </div>
               <div className="flex flex-col">
-                <span className="text-xl tracking-widest font-black uppercase text-white">
+                <span className="text-xl tracking-widest font-black uppercase text-white leading-none">
                   STEAM<span className="text-[#66c0f4]">PLAY</span>
                 </span>
-                <span className="text-[10px] uppercase tracking-widest text-[#8f98a0] -mt-1 font-semibold">
+                <span className="text-[10px] uppercase tracking-widest text-[#8f98a0] mt-0.5 font-semibold leading-none">
                   Store Platform
                 </span>
               </div>
