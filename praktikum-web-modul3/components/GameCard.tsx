@@ -9,7 +9,7 @@ interface GameCardProps {
   featured?: boolean;
 }
 
-export default function GameCard({ game, featured = false }: GameCardProps) {
+export default function GameCard({ game }: GameCardProps) {
   const hasDiscount = game.discountPercent > 0;
 
   return (
@@ -17,14 +17,19 @@ export default function GameCard({ game, featured = false }: GameCardProps) {
       href={`/games/${game.id}`}
       className="group relative flex flex-col bg-[#16202d] hover:bg-[#1f2c3e] border border-[#233346] hover:border-[#385170] rounded-lg overflow-hidden shadow-md transition-all duration-300 hover:shadow-xl hover:-translate-y-1"
     >
-      {/* Cover/Thumbnail Image */}
-      <div className="relative aspect-video w-full overflow-hidden bg-[#0e141b]">
+      {/* Cover/Thumbnail Image with explicit aspect ratio */}
+      <div
+        className="relative aspect-video w-full overflow-hidden bg-[#0e141b]"
+        style={{ position: "relative", width: "100%", aspectRatio: "16 / 9" }}
+      >
         <Image
           src={game.headerImage}
           alt={game.title}
-          fill
+          width={600}
+          height={338}
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
+          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
         />
 
         {/* Top platform icons */}

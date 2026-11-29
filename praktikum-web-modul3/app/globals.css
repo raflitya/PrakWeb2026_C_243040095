@@ -14,12 +14,29 @@
   --steam-text-light: #c7d5e0;
 }
 
+*, ::before, ::after {
+  box-sizing: border-box;
+}
+
 body {
   background-color: #0b0f15;
   color: #c7d5e0;
   font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   overflow-x: hidden;
   min-height: 100vh;
+  margin: 0;
+}
+
+/* Bulletproof Image Rules: Images can never expand uncontrollably */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Fallback aspect ratios and positions */
+.aspect-video {
+  aspect-ratio: 16 / 9;
 }
 
 /* Custom Steam-style sleek scrollbar */

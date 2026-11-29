@@ -69,13 +69,18 @@ export default function NewsPage() {
             key={article.id}
             className="flex flex-col bg-[#121922] border border-[#233346] hover:border-[#385170] rounded-2xl overflow-hidden shadow-lg transition-all duration-300 hover:-translate-y-1"
           >
-            <div className="relative aspect-video w-full bg-[#0e141b]">
+            <div
+              className="relative aspect-video w-full bg-[#0e141b] overflow-hidden"
+              style={{ position: "relative", width: "100%", aspectRatio: "16 / 9" }}
+            >
               <Image
                 src={article.image}
                 alt={article.title}
-                fill
+                width={600}
+                height={338}
                 sizes="(max-width: 768px) 100vw, 33vw"
-                className="object-cover"
+                className="w-full h-full object-cover"
+                style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
               />
               <div className="absolute top-3 left-3 bg-[#0b0f15]/80 backdrop-blur-sm text-[#66c0f4] text-[11px] font-bold px-2.5 py-0.5 rounded border border-[#26374a]">
                 {article.category}

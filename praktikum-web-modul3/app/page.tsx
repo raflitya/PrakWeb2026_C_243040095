@@ -86,15 +86,18 @@ export default function HomePage() {
             <div className="lg:col-span-6">
               <Link
                 href={`/games/${heroGame.id}`}
-                className="group relative block aspect-video rounded-2xl overflow-hidden border-2 border-[#2b3c50] shadow-2xl transition-all duration-300 hover:border-[#66c0f4]"
+                className="group relative block aspect-video w-full rounded-2xl overflow-hidden border-2 border-[#2b3c50] shadow-2xl transition-all duration-300 hover:border-[#66c0f4]"
+                style={{ position: "relative", width: "100%", aspectRatio: "16 / 9" }}
               >
                 <Image
                   src={heroGame.headerImage}
                   alt={heroGame.title}
-                  fill
+                  width={800}
+                  height={450}
                   priority
                   sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover group-hover:scale-105 transition-transform duration-700"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0b0f15] via-transparent to-transparent opacity-80" />
                 <div className="absolute bottom-4 left-4 right-4 flex justify-between items-end">

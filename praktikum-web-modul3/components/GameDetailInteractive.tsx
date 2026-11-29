@@ -46,14 +46,19 @@ export default function GameDetailInteractive({ game }: Props) {
         {/* Left: Interactive Media Gallery (7 cols) */}
         <div className="lg:col-span-7 space-y-3">
           {/* Large Preview */}
-          <div className="relative aspect-video w-full rounded-xl overflow-hidden bg-[#0a0e14] border border-[#233346] shadow-xl">
+          <div
+            className="relative aspect-video w-full rounded-xl overflow-hidden bg-[#0a0e14] border border-[#233346] shadow-xl"
+            style={{ position: "relative", width: "100%", aspectRatio: "16 / 9" }}
+          >
             <Image
               src={allMedia[activeMediaIndex] || game.headerImage}
               alt={`${game.title} preview`}
-              fill
-              sizes="(max-width: 1024px) 100vw, 60vw"
+              width={900}
+              height={506}
               priority
-              className="object-cover transition-all duration-300"
+              sizes="(max-width: 1024px) 100vw, 60vw"
+              className="w-full h-full object-cover transition-all duration-300"
+              style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
             />
             <div className="absolute bottom-3 right-3 bg-black/75 backdrop-blur-md px-3 py-1 rounded text-xs text-white border border-white/10">
               Screenshot {activeMediaIndex + 1} dari {allMedia.length}
@@ -65,19 +70,23 @@ export default function GameDetailInteractive({ game }: Props) {
             {allMedia.slice(0, 5).map((img, idx) => (
               <button
                 key={idx}
+                type="button"
                 onClick={() => setActiveMediaIndex(idx)}
-                className={`relative aspect-video rounded-md overflow-hidden border-2 transition-all duration-200 ${
+                className={`relative aspect-video w-full rounded-md overflow-hidden border-2 transition-all duration-200 cursor-pointer ${
                   activeMediaIndex === idx
                     ? "border-[#66c0f4] shadow-[0_0_10px_rgba(102,192,244,0.4)] scale-102"
                     : "border-[#1b2838] opacity-60 hover:opacity-100"
                 }`}
+                style={{ position: "relative", width: "100%", aspectRatio: "16 / 9", display: "block", padding: 0 }}
               >
                 <Image
                   src={img}
                   alt={`Thumbnail ${idx + 1}`}
-                  fill
+                  width={180}
+                  height={101}
                   sizes="150px"
-                  className="object-cover"
+                  className="w-full h-full object-cover"
+                  style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
                 />
               </button>
             ))}
@@ -168,7 +177,7 @@ export default function GameDetailInteractive({ game }: Props) {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
               <button
                 onClick={() => setCheckoutModalOpen(true)}
-                className="flex items-center justify-center space-x-2 bg-gradient-to-r from-[#5c7e10] to-[#75a015] hover:from-[#6b9313] hover:to-[#88ba18] text-white font-bold py-2.5 px-4 rounded-lg shadow-md transition-all duration-200 active:scale-95 text-xs"
+                className="flex items-center justify-center space-x-2 bg-gradient-to-r from-[#5c7e10] to-[#75a015] hover:from-[#6b9313] hover:to-[#88ba18] text-white font-bold py-2.5 px-4 rounded-lg shadow-md transition-all duration-200 active:scale-95 text-xs cursor-pointer"
               >
                 <CartIcon className="w-4 h-4" />
                 <span>Beli Game Ini</span>
@@ -176,7 +185,7 @@ export default function GameDetailInteractive({ game }: Props) {
 
               <button
                 onClick={() => setIsWishlisted(!isWishlisted)}
-                className={`flex items-center justify-center space-x-2 py-2.5 px-4 rounded-lg font-semibold text-xs border transition-all duration-200 active:scale-95 ${
+                className={`flex items-center justify-center space-x-2 py-2.5 px-4 rounded-lg font-semibold text-xs border transition-all duration-200 active:scale-95 cursor-pointer ${
                   isWishlisted
                     ? "bg-[#253549] text-[#66c0f4] border-[#66c0f4]"
                     : "bg-[#16212e] text-[#c7d5e0] hover:text-white border-[#27384c] hover:bg-[#1e2c3e]"
@@ -208,7 +217,7 @@ export default function GameDetailInteractive({ game }: Props) {
                   </div>
                   <button
                     onClick={resetModal}
-                    className="text-[#8f98a0] hover:text-white text-lg p-1"
+                    className="text-[#8f98a0] hover:text-white text-lg p-1 cursor-pointer"
                   >
                     ✕
                   </button>
@@ -216,8 +225,18 @@ export default function GameDetailInteractive({ game }: Props) {
 
                 {/* Game summary */}
                 <div className="flex items-center space-x-4 bg-[#0e141b] p-3 rounded-xl border border-[#1f2d3e]">
-                  <div className="relative w-20 h-12 rounded overflow-hidden flex-shrink-0">
-                    <Image src={game.headerImage} alt={game.title} fill className="object-cover" />
+                  <div
+                    className="relative w-20 h-12 rounded overflow-hidden flex-shrink-0"
+                    style={{ position: "relative", width: "80px", height: "48px" }}
+                  >
+                    <Image
+                      src={game.headerImage}
+                      alt={game.title}
+                      width={80}
+                      height={48}
+                      className="w-full h-full object-cover"
+                      style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                    />
                   </div>
                   <div className="flex-1 min-w-0">
                     <h4 className="text-sm font-bold text-white truncate">{game.title}</h4>
@@ -238,7 +257,7 @@ export default function GameDetailInteractive({ game }: Props) {
                   <div className="grid grid-cols-2 gap-2 text-xs">
                     <button
                       onClick={() => setSelectedPayment("wallet")}
-                      className={`p-3 rounded-lg border text-left flex flex-col justify-between transition-all ${
+                      className={`p-3 rounded-lg border text-left flex flex-col justify-between transition-all cursor-pointer ${
                         selectedPayment === "wallet"
                           ? "bg-[#1e2d40] border-[#66c0f4] text-white"
                           : "bg-[#111822] border-[#253548] text-[#8f98a0] hover:bg-[#16212e]"
@@ -252,7 +271,7 @@ export default function GameDetailInteractive({ game }: Props) {
 
                     <button
                       onClick={() => setSelectedPayment("qris")}
-                      className={`p-3 rounded-lg border text-left flex flex-col justify-between transition-all ${
+                      className={`p-3 rounded-lg border text-left flex flex-col justify-between transition-all cursor-pointer ${
                         selectedPayment === "qris"
                           ? "bg-[#1e2d40] border-[#66c0f4] text-white"
                           : "bg-[#111822] border-[#253548] text-[#8f98a0] hover:bg-[#16212e]"
@@ -286,13 +305,13 @@ export default function GameDetailInteractive({ game }: Props) {
                 <div className="flex space-x-3 pt-2">
                   <button
                     onClick={resetModal}
-                    className="flex-1 py-2.5 px-4 rounded-lg bg-[#223042] hover:bg-[#2c3d52] text-white text-xs font-semibold transition-all"
+                    className="flex-1 py-2.5 px-4 rounded-lg bg-[#223042] hover:bg-[#2c3d52] text-white text-xs font-semibold transition-all cursor-pointer"
                   >
                     Batalkan
                   </button>
                   <button
                     onClick={handlePurchase}
-                    className="flex-1 py-2.5 px-4 rounded-lg bg-gradient-to-r from-[#5c7e10] to-[#75a015] hover:from-[#6b9313] hover:to-[#88ba18] text-white text-xs font-bold transition-all shadow-md"
+                    className="flex-1 py-2.5 px-4 rounded-lg bg-gradient-to-r from-[#5c7e10] to-[#75a015] hover:from-[#6b9313] hover:to-[#88ba18] text-white text-xs font-bold transition-all shadow-md cursor-pointer"
                   >
                     Selesaikan Pembelian
                   </button>
@@ -328,7 +347,7 @@ export default function GameDetailInteractive({ game }: Props) {
 
                 <button
                   onClick={resetModal}
-                  className="w-full py-2.5 px-4 rounded-lg bg-[#223042] hover:bg-[#2c3d52] text-white text-xs font-semibold transition-all"
+                  className="w-full py-2.5 px-4 rounded-lg bg-[#223042] hover:bg-[#2c3d52] text-white text-xs font-semibold transition-all cursor-pointer"
                 >
                   Tutup & Lanjutkan Menjelajah
                 </button>
