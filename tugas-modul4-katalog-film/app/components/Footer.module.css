@@ -1,0 +1,30 @@
+.footer {
+  border-top: 1px solid var(--border-subtle);
+  background-color: var(--surface-charcoal);
+}
+
+.inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 18px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.brand {
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.gold {
+  color: var(--gold);
+}
+
+.meta {
+  color: var(--text-muted);
+}
