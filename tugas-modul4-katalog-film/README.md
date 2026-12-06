@@ -52,9 +52,6 @@ tugas-modul4-katalog-film/
 │   └── page.jsx
 ├── lib/
 │   └── filmStore.js                  # In-memory store & fungsi validasi payload
-├── postman/
-│   └── Katalog_Film_API.postman_collection.json
-├── LAPORAN.md                        # Template laporan singkat + panduan uji Postman
 └── package.json
 ```
 
@@ -66,4 +63,4 @@ npm install
 npm run dev
 ```
 
-Buka [http://localhost:3000](http://localhost:3000) di browser. Untuk pengujian API, impor file `postman/Katalog_Film_API.postman_collection.json` ke Postman.
+Buka [http://localhost:3000](http://localhost:3000) di browser.
