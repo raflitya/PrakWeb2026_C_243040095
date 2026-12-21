@@ -250,3 +250,41 @@ export function saveTransactions(transactions) {
     // Abaikan jika kuota storage penuh atau dibatasi mode privat
   }
 }
+
+/**
+ * Mengembalikan data transaksi ke 5 contoh awal sesuai PRD.
+ */
+export function resetTransactionsToSample() {
+  saveTransactions(INITIAL_TRANSACTIONS);
+  return INITIAL_TRANSACTIONS;
+}
+
+/**
+ * Mengunduh rekap transaksi ke file CSV yang kompatibel dengan Excel/Sheets.
+ */
+export function exportTransactionsToCsv(transactions) {
+  if (typeof window === "undefined" || !transactions.length) return;
+
+  const escapeCsv = (value) => `"${String(value ?? "").replace(/"/g, '""')}"`;
+  const headers = ["ID", "Tanggal", "Judul", "Jenis", "Kategori", "Nominal", "Catatan"];
+  const rows = transactions.map((tx) => [
+    escapeCsv(tx.id),
+    escapeCsv(tx.date),
+    escapeCsv(tx.title),
+    escapeCsv(tx.type === "income" ? "Pemasukan" : "Pengeluaran"),
+    escapeCsv(tx.category),
+    tx.amount,
+    escapeCsv(tx.note || ""),
+  ]);
+
+  const csvContent = [headers.join(","), ...rows.map((r) => r.join(","))].join("\n");
+  const blob = new Blob(["\uFEFF" + csvContent], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `kasku-catatan-keuangan-${getTodayIsoDate()}.csv`;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  URL.revokeObjectURL(url);
+}
