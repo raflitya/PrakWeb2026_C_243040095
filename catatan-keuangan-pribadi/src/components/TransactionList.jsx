@@ -1,11 +1,44 @@
 "use client";
 
-import { formatDateId, formatRupiah } from "@/lib/finance";
+import { useState } from "react";
+import {
+  EXPENSE_CATEGORIES,
+  INCOME_CATEGORIES,
+  formatDateId,
+  formatRupiah,
+} from "@/lib/finance";
+
+const ALL_CATEGORIES = Array.from(
+  new Set([...EXPENSE_CATEGORIES, ...INCOME_CATEGORIES])
+);
 
 export default function TransactionList({ transactions, onEdit, onDelete, editingId }) {
-  const sortedTransactions = [...transactions].sort((a, b) =>
-    b.date.localeCompare(a.date)
-  );
+  const [typeFilter, setTypeFilter] = useState("all");
+  const [categoryFilter, setCategoryFilter] = useState("all");
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+
+  const filteredTransactions = [...transactions]
+    .filter((tx) => {
+      if (typeFilter !== "all" && tx.type !== typeFilter) return false;
+      if (categoryFilter !== "all" && tx.category !== categoryFilter) return false;
+      if (normalizedQuery) {
+        const hay = `${tx.title} ${tx.category} ${tx.note || ""}`.toLowerCase();
+        if (!hay.includes(normalizedQuery)) return false;
+      }
+      return true;
+    })
+    .sort((a, b) => b.date.localeCompare(a.date));
+
+  const hasActiveFilter =
+    typeFilter !== "all" || categoryFilter !== "all" || normalizedQuery.length > 0;
+
+  const resetFilters = () => {
+    setTypeFilter("all");
+    setCategoryFilter("all");
+    setSearchQuery("");
+  };
 
   return (
     <section className="card" aria-label="Daftar Riwayat Transaksi">
@@ -13,19 +46,73 @@ export default function TransactionList({ transactions, onEdit, onDelete, editin
         <div>
           <h2 className="section-title">Riwayat Transaksi</h2>
           <p className="section-subtitle" style={{ marginBottom: 0 }}>
-            Menampilkan {sortedTransactions.length} catatan tersimpan di peramban
+            Menampilkan {filteredTransactions.length} dari {transactions.length} catatan
           </p>
+        </div>
+
+        <div className="filter-tabs" role="tablist" aria-label="Filter Jenis Transaksi">
+          {[
+            { key: "all", label: "Semua" },
+            { key: "income", label: "Pemasukan" },
+            { key: "expense", label: "Pengeluaran" },
+          ].map((tab) => (
+            <button
+              key={tab.key}
+              type="button"
+              role="tab"
+              aria-selected={typeFilter === tab.key}
+              className={`filter-tab ${typeFilter === tab.key ? "active" : ""}`}
+              onClick={() => setTypeFilter(tab.key)}
+            >
+              {tab.label}
+            </button>
+          ))}
         </div>
       </div>
 
-      {sortedTransactions.length === 0 ? (
+      <div className="filter-controls">
+        <input
+          type="search"
+          className="input"
+          placeholder="Cari judul atau catatan transaksi..."
+          aria-label="Cari transaksi"
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+        />
+        <select
+          className="select"
+          aria-label="Filter kategori"
+          value={categoryFilter}
+          onChange={(e) => setCategoryFilter(e.target.value)}
+        >
+          <option value="all">Semua Kategori</option>
+          {ALL_CATEGORIES.map((cat) => (
+            <option key={cat} value={cat}>
+              {cat}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      {filteredTransactions.length === 0 ? (
         <div className="empty-state">
-          <strong>Belum ada transaksi</strong>
-          <p>Silakan tambahkan pemasukan atau pengeluaran pertama Anda melalui formulir.</p>
+          <strong>
+            {hasActiveFilter ? "Tidak ada transaksi yang cocok" : "Belum ada transaksi"}
+          </strong>
+          <p style={{ marginBottom: hasActiveFilter ? "12px" : 0 }}>
+            {hasActiveFilter
+              ? "Ubah kata kunci pencarian atau pilih kategori lain."
+              : "Silakan tambahkan pemasukan atau pengeluaran pertama Anda melalui formulir."}
+          </p>
+          {hasActiveFilter ? (
+            <button type="button" className="btn btn-purple" onClick={resetFilters}>
+              Reset Filter
+            </button>
+          ) : null}
         </div>
       ) : (
         <div className="tx-list">
-          {sortedTransactions.map((tx) => {
+          {filteredTransactions.map((tx) => {
             const isIncome = tx.type === "income";
             const isEditing = tx.id === editingId;
 
