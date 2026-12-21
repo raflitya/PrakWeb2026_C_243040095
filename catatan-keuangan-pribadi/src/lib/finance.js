@@ -173,10 +173,13 @@ export function calculateSummary(transactions) {
   };
 }
 
+let cachedRaw = null;
+let cachedTransactions = INITIAL_TRANSACTIONS;
+
 /**
- * Membaca daftar transaksi dari localStorage dengan fallback data contoh awal.
+ * Mengembalikan snapshot transaksi tersimpan untuk useSyncExternalStore.
  */
-export function loadTransactions() {
+export function getTransactionsSnapshot() {
   if (typeof window === "undefined") {
     return INITIAL_TRANSACTIONS;
   }
@@ -184,25 +187,65 @@ export function loadTransactions() {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) {
-      return INITIAL_TRANSACTIONS;
+      cachedRaw = null;
+      cachedTransactions = INITIAL_TRANSACTIONS;
+      return cachedTransactions;
+    }
+    if (raw === cachedRaw) {
+      return cachedTransactions;
     }
     const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed)) {
-      return INITIAL_TRANSACTIONS;
+    if (Array.isArray(parsed)) {
+      cachedRaw = raw;
+      cachedTransactions = parsed;
+      return cachedTransactions;
     }
-    return parsed;
+    return INITIAL_TRANSACTIONS;
   } catch {
     return INITIAL_TRANSACTIONS;
   }
 }
 
 /**
- * Menyimpan daftar transaksi ke localStorage.
+ * Snapshot server untuk SSR tanpa hydration mismatch.
+ */
+export function getServerTransactionsSnapshot() {
+  return INITIAL_TRANSACTIONS;
+}
+
+/**
+ * Listener perubahan transaksi di localStorage untuk useSyncExternalStore.
+ */
+export function subscribeTransactions(callback) {
+  if (typeof window === "undefined") {
+    return () => {};
+  }
+  window.addEventListener("storage", callback);
+  window.addEventListener("kasku-transactions-change", callback);
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener("kasku-transactions-change", callback);
+  };
+}
+
+/**
+ * Membaca daftar transaksi dari localStorage dengan fallback data contoh awal.
+ */
+export function loadTransactions() {
+  return getTransactionsSnapshot();
+}
+
+/**
+ * Menyimpan daftar transaksi ke localStorage secara immutable.
  */
 export function saveTransactions(transactions) {
   if (typeof window === "undefined") return;
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(transactions));
+    const serialized = JSON.stringify(transactions);
+    cachedRaw = serialized;
+    cachedTransactions = transactions;
+    window.localStorage.setItem(STORAGE_KEY, serialized);
+    window.dispatchEvent(new Event("kasku-transactions-change"));
   } catch {
     // Abaikan jika kuota storage penuh atau dibatasi mode privat
   }
