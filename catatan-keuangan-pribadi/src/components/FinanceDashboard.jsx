@@ -9,6 +9,7 @@ import {
   saveTransactions,
   subscribeTransactions,
 } from "@/lib/finance";
+import SummaryCards from "@/components/SummaryCards";
 import TransactionForm from "@/components/TransactionForm";
 import TransactionList from "@/components/TransactionList";
 
@@ -54,6 +55,8 @@ export default function FinanceDashboard() {
 
   return (
     <>
+      <SummaryCards transactions={transactions} />
+
       <div
         className="card"
         style={{
