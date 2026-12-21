@@ -7,6 +7,7 @@ import {
   saveTransactions,
   subscribeTransactions,
 } from "@/lib/finance";
+import SummaryCards from "@/components/SummaryCards";
 import TransactionForm from "@/components/TransactionForm";
 import TransactionList from "@/components/TransactionList";
 
@@ -37,19 +38,22 @@ export default function FinanceDashboard() {
   };
 
   return (
-    <div className="workspace-grid">
-      <TransactionForm
-        key={editingTransaction ? editingTransaction.id : "new-transaction"}
-        editingTransaction={editingTransaction}
-        onSave={handleSaveTransaction}
-        onCancelEdit={() => setEditingTransaction(null)}
-      />
-      <TransactionList
-        transactions={transactions}
-        editingId={editingTransaction?.id}
-        onEdit={(tx) => setEditingTransaction(tx)}
-        onDelete={handleDeleteTransaction}
-      />
-    </div>
+    <>
+      <SummaryCards transactions={transactions} />
+      <div className="workspace-grid">
+        <TransactionForm
+          key={editingTransaction ? editingTransaction.id : "new-transaction"}
+          editingTransaction={editingTransaction}
+          onSave={handleSaveTransaction}
+          onCancelEdit={() => setEditingTransaction(null)}
+        />
+        <TransactionList
+          transactions={transactions}
+          editingId={editingTransaction?.id}
+          onEdit={(tx) => setEditingTransaction(tx)}
+          onDelete={handleDeleteTransaction}
+        />
+      </div>
+    </>
   );
 }

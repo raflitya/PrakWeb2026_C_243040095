@@ -8,11 +8,11 @@ export default function Navbar() {
           </div>
           <div>
             <div className="brand-title">KasKu</div>
-            <div className="brand-subtitle">Catatan Keuangan Sederhana</div>
+            <div className="brand-subtitle">Ringkasan Saldo &amp; Filter Transaksi</div>
           </div>
         </div>
         <div className="nav-actions">
-          <span className="pill-badge">Dusty Purple &bull; Charcoal &bull; Gold</span>
+          <span className="pill-badge">v1.2 &bull; Ringkasan Aktif</span>
         </div>
       </div>
     </header>
